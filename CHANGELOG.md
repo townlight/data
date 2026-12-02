@@ -2,6 +2,8 @@
 
 All notable changes to CivicData Bridge are documented here. This project follows Keep a Changelog style and uses semantic versioning.
 
+License note: versions already released keep the license they shipped with (AGPL-3.0-only); new versions are Apache-2.0 for code and CC BY 4.0 for documents.
+
 ## [0.1.2] - 2026-04-29
 
 ### Added

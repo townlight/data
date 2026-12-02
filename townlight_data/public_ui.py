@@ -37,6 +37,6 @@ code{background:var(--mint);padding:.1rem .35rem;border-radius:.35rem}:focus-vis
     <article class="card"><h2>Dependency</h2><p>Pinned to <code>townlight-core==1.3.0.dev2</code>. Retrieval auth uses <code>CIVICDATA_AUTH_TOKEN_ROLES</code>. Townlight Core remains dependency-only; it never imports from Townlight Data.</p></article>
   </section>
 </main>
-<footer><p>AGPL-3.0 code. CC BY 4.0 docs. Run locally by the city.</p></footer>
+<footer><p>Apache-2.0 code. CC BY 4.0 docs. Run locally by the city.</p></footer>
 </body>
 </html>"""
