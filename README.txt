@@ -37,7 +37,7 @@ Not shipped yet
 
 Install and run locally
 
-Townlight Data v0.2.0 is pinned to townlight-core==1.3.0.dev2.
+Townlight Data v0.2.0 is pinned to townlight-core==1.3.0.dev3.
 
     python -m venv .venv
     . .venv/Scripts/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
