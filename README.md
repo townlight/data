@@ -39,7 +39,7 @@ In Townlight Data 0.2.0, included in Townlight Windows beta 1.11.0.1, existing C
 
 ## Install and run locally
 
-Townlight Data v0.2.0 is pinned to `townlight-core==1.3.0.dev2`.
+Townlight Data v0.2.0 is pinned to `townlight-core==1.3.0.dev3`.
 
 ```bash
 python -m venv .venv

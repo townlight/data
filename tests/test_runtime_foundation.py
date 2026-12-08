@@ -24,7 +24,7 @@ def test_health_reports_civiccore_pin():
     payload = response.json()
     assert payload["service"] == "civicdata"
     assert payload["version"] == "0.2.0"
-    assert payload["civiccore_version"] == "1.3.0.dev2"
+    assert payload["civiccore_version"] == "1.3.0.dev3"
 
 
 def test_public_ui_contains_version_boundaries_and_dependency():
@@ -33,7 +33,7 @@ def test_public_ui_contains_version_boundaries_and_dependency():
     text = response.text
     assert "Townlight Data v0.2.0" in text
     assert "No live CKAN publication" in text
-    assert "townlight-core==1.3.0.dev2" in text
+    assert "townlight-core==1.3.0.dev3" in text
 
 
 def test_api_endpoints_return_deterministic_payloads():
