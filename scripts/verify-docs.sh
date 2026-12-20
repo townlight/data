@@ -45,8 +45,8 @@ for file in "${current_files[@]}"; do
   done
 done
 
-if ! grep -Fq "townlight-core==1.3.0.dev3" README.md; then
-  echo "VERIFY-DOCS: FAILED README.md must mention townlight-core==1.3.0.dev3"
+if ! grep -Fq "townlight-core==1.3.0.dev4" README.md; then
+  echo "VERIFY-DOCS: FAILED README.md must mention townlight-core==1.3.0.dev4"
   exit 1
 fi
 if ! grep -Fq "No live CKAN publication" docs/index.html; then
