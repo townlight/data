@@ -1,3 +1,9 @@
+<a id="civicdata-bridge"></a>
+
+# Townlight Data
+
+Townlight Data is the Townlight open-data preparation module. Version 0.2.0 ships the local package, FastAPI runtime, deterministic helper functions, optional database-backed publication working notes, bearer-token protection for persisted retrieval, tests, release gates, public documentation, and browser-verified sample UI for preparing municipal datasets before human-approved publication.
+
 ## Windows 1.13.0.1 current release
 
 Townlight for Windows 1.13.0.1 is the current signed public beta. See the [release notes](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) and [acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md).
@@ -10,22 +16,16 @@ This module is released as part of the Townlight Windows suite. For the current 
 
 Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
 
-<a id="civicdata-bridge"></a>
-
-# Townlight Data
-
-Townlight Data is the Townlight open-data preparation module. Version 0.2.0 ships the local package, FastAPI runtime, deterministic helper functions, optional database-backed publication workpapers, bearer-token protection for persisted retrieval, tests, release gates, public documentation, and browser-verified sample UI for preparing municipal datasets before human-approved publication.
-
 ## Windows staff workflow
 
-In Townlight Data 0.2.0, included in Townlight Windows beta 1.13.0.1, existing Contracts grants let staff select signed agreements and preview only contract ID, title, vendor, start/expiration. An admin explicitly confirms the actual SHA-256 preview before an unattended queue sends to the configured resident Portal. Status states cover selection, hash confirmation, queueing, acknowledgement, correction, and withdrawal. No public link appears until the receiving portal acknowledges. Public outputs include CSV, JSON, and dictionary. Corrections proceed through a new review; withdrawal removes anonymous downloads when delivered. Legacy standalone workpaper APIs remain separate.
+In Townlight Data 0.2.0, included in Townlight Windows beta 1.13.0.1, existing Contracts grants let staff select signed agreements and preview only contract ID, title, vendor, start/expiration. An admin explicitly confirms the actual SHA-256 preview before an unattended queue sends to the configured resident Portal. Status states cover selection, hash confirmation, queueing, acknowledgement, correction, and withdrawal. No public link appears until the receiving portal acknowledges. Public outputs include CSV, JSON, and dictionary. Corrections proceed through a new review; withdrawal removes anonymous downloads when delivered. Legacy standalone staff working-note APIs remain separate.
 
-## Standalone workpapers
+## Standalone staff working notes
 
 - Dataset field normalization for CKAN-friendly names, date/time hints, and geospatial-review notes.
 - Data-dictionary draft generation from source schema metadata.
 - CKAN/open-data package metadata drafts with license and redaction blockers.
-- Optional SQLAlchemy-backed CKAN package and publication-plan workpaper records through `CIVICDATA_PUBLICATION_DB_URL`.
+- Optional SQLAlchemy-backed CKAN package and publication-plan staff working note records through `CIVICDATA_PUBLICATION_DB_URL`.
 - Bearer-token protection for persisted CKAN package and publication-plan retrieval through `CIVICDATA_AUTH_TOKEN_ROLES`.
 - PII/exemption preflight review that blocks readiness until staff review clears findings.
 - Records-retention archive bundle checklist support.
