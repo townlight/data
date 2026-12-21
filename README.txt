@@ -37,7 +37,7 @@ Not shipped yet
 - External connector runtime, approval queues, or Townlight Records exemption-engine integration.
 - Staff SSO and role-based publication approvals. v0.2.0 protects persisted retrieval only; broader workflow auth comes later.
 
-Install and run locally
+Developer setup (not needed for the Windows installer)
 
 Townlight Data v0.2.0 is pinned to townlight-core==1.3.0.dev4.
 
