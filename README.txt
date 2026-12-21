@@ -6,6 +6,8 @@ Townlight Windows 1.13.0.1 is a signed Suite package; Data, Budget, and Grants w
 
   Townlight Data 0.2.0 is packaged with Windows beta 1.13.0.1. Windows 1.9.2.1 does not include Data. See the GitHub release.
 
+Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
+
 Townlight Data
 
 Townlight Data is the Townlight open-data preparation module. Version 0.2.0 ships the local package, FastAPI runtime, deterministic helper functions, optional database-backed publication workpapers, bearer-token protection for persisted retrieval, tests, release gates, public documentation, and browser-verified sample UI for preparing municipal datasets before human-approved publication.
