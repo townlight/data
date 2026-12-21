@@ -14,7 +14,7 @@ Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh
 
 ## Non-technical staff guide
 
-Townlight Data helps a city prepare datasets before they are published to an open-data portal. It is a preparation and review tool with optional saved CKAN package/publication-plan working notes, not an automatic publishing robot.
+Townlight Data helps a city prepare datasets before they are published to an open-data portal. It is a preparation and review tool with an optional saved workpaper (a staff working document that is never published) for CKAN package and publication-plan drafts, not an automatic publishing robot.
 
 ### What staff can do today
 
@@ -24,7 +24,7 @@ Townlight Data helps a city prepare datasets before they are published to an ope
 4. Run a deterministic preflight for PII or exempt-record field names.
 5. Create an archive bundle checklist tied to records-retention schedules.
 6. Draft a publication checklist for recurring datasets.
-7. Retrieve saved CKAN package and publication-plan working notes when IT enables persistence and retrieval auth.
+7. Retrieve saved CKAN package and publication-plan workpapers when IT enables persistence and retrieval auth.
 
 ### Required human review
 
@@ -38,7 +38,7 @@ Townlight Data does not publish directly to CKAN, does not host dashboards, does
 
 ### Runtime
 
-Install with `python -m pip install -e ".[dev]"` and run with `python -m uvicorn townlight_data.main:app --host 127.0.0.1 --port 8137`.
+The standalone API runs as a local Python service on the city host.
 
 Set `CIVICDATA_PUBLICATION_DB_URL` to enable SQLAlchemy-backed CKAN package draft and publication-plan records. Set `CIVICDATA_AUTH_TOKEN_ROLES` to a JSON token-to-role map before exposing persisted retrieval. Leave the database variable unset for deterministic stateless operation.
 
@@ -64,10 +64,6 @@ The public endpoints are listed in `README.md`. All v0.2.0 endpoints are determi
 
 Townlight Data depends on `townlight-core==1.3.0.dev4`. Townlight Core must not import Townlight Data Bridge.
 
-### Verification
-
-Run `bash scripts/verify-release.sh` before release. The script checks docs, tests, Ruff, build artifacts, and package metadata.
-
 ## Windows staff workflow
 
-In Townlight Data 0.2.0, included in Townlight Windows beta 1.13.0.1, existing Contracts grants let staff select signed agreements and preview only contract ID, title, vendor, start/expiration. An admin explicitly confirms the actual SHA-256 preview before an unattended queue sends to the configured resident Portal. Status states cover selection, hash confirmation, queueing, acknowledgement, correction, and withdrawal. No public link appears until the receiving portal acknowledges. Public outputs include CSV, JSON, and dictionary. Corrections proceed through a new review; withdrawal removes anonymous downloads when delivered. Legacy standalone staff working-note APIs remain separate.
+In Townlight Data 0.2.0, included in Townlight Windows beta 1.13.0.1, existing Contracts grants let staff select signed agreements and preview only contract ID, title, vendor, start/expiration. An admin explicitly confirms the actual SHA-256 preview before an unattended queue sends to the configured resident Portal. Status states cover selection, hash confirmation, queueing, acknowledgement, correction, and withdrawal. No public link appears until the receiving portal acknowledges. Public outputs include CSV, JSON, and dictionary. Corrections proceed through a new review; withdrawal removes anonymous downloads when delivered. Legacy standalone staff workpaper APIs remain separate.
