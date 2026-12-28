@@ -2,7 +2,7 @@
 
 # Townlight Data
 
-Townlight Data is the Townlight open-data preparation module. Version 0.2.0 ships the local package, FastAPI runtime, deterministic helper functions, optional database-backed publication workpaper (a staff working document that is never published) records, bearer-token protection for persisted retrieval, tests, release gates, public documentation, and browser-verified sample UI for preparing municipal datasets before human-approved publication.
+Townlight Data is the Townlight open-data preparation module. [A Fork Commons project](https://forkcommons.org/townlight.html#shipping-now). Version 0.2.0 ships the local package, FastAPI runtime, deterministic helper functions, optional database-backed publication workpaper (a staff working document that is never published) records, bearer-token protection for persisted retrieval, tests, release gates, public documentation, and browser-verified sample UI for preparing municipal datasets before human-approved publication.
 
 ## Windows 1.13.0.3 current release
 
