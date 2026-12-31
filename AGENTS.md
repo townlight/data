@@ -16,9 +16,11 @@ python -m ruff check .
 bash scripts/verify-release.sh
 ```
 
+- Agent-Ready Standard v1.0 changes must keep `install-manifest.json`, `docs/AGENT-API.md`, `docs/llms.txt`, live `/llms.txt`, and `tests/test_agent_ready.py` in sync, and must pass the `agent-manifest` CI job.
+
 ## Dependency boundary
 
-Townlight Data may depend on `civiccore==0.3.0`. Townlight Core must never import Townlight Data Bridge. Do not import from Townlight Core placeholder packages.
+Townlight Data may depend on `townlight-core==1.3.0.dev5`. Townlight Core must never import Townlight Data Bridge. Do not import from Townlight Core placeholder packages.
 
 ## UX and documentation
 
