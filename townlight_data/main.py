@@ -10,6 +10,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from townlight_data import __version__
+from townlight_data.agent_ready import mount_data_agent_ready
 from townlight_data.archive_bundle import create_archive_bundle_plan
 from townlight_data.ckan_package import build_ckan_package_draft
 from townlight_data.data_dictionary import draft_data_dictionary
@@ -309,3 +310,6 @@ def _stored_publication_plan_response(stored: StoredPublicationPlan) -> dict[str
         "actions": list(stored.actions),
         "created_at": stored.created_at.isoformat(),
     }
+
+
+mount_data_agent_ready(app)
