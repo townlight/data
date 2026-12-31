@@ -20,7 +20,7 @@ bash scripts/verify-release.sh
 
 ## Dependency boundary
 
-Townlight Data may depend on `townlight-core==1.3.0.dev5`. Townlight Core must never import Townlight Data Bridge. Do not import from Townlight Core placeholder packages.
+Townlight Data may depend on `townlight-core==1.3.0.dev6`. Townlight Core must never import Townlight Data Bridge. Do not import from Townlight Core placeholder packages.
 
 ## UX and documentation
 

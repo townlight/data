@@ -41,7 +41,7 @@ Not shipped yet
 
 Developer setup (not needed for the Windows installer)
 
-Townlight Data v0.2.0 is pinned to townlight-core==1.3.0.dev5.
+Townlight Data v0.2.0 is pinned to townlight-core==1.3.0.dev6.
 
     python -m venv .venv
     . .venv/Scripts/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
@@ -50,7 +50,7 @@ Townlight Data v0.2.0 is pinned to townlight-core==1.3.0.dev5.
 
 Open http://127.0.0.1:8137/civicdata for the browser sample and http://127.0.0.1:8137/docs for FastAPI docs.
 
-Set CIVICDATA_PUBLICATION_DB_URL to persist CKAN package drafts and publication plans. Set CIVICDATA_AUTH_TOKEN_ROLES to a JSON token-to-role map before exposing persisted retrieval. Without the database variable, Townlight Data remains deterministic and stateless. Without the auth variable, persisted retrieval endpoints return actionable 503 guidance. With auth configured, anonymous callers receive 401 and callers without an allowed role receive 403.
+Set CIVICDATA_PUBLICATION_DB_URL to persist CKAN package drafts and publication plans. Set CIVICDATA_AUTH_TOKEN_ROLES to a JSON token-to-role map before exposing persisted retrieval or writes. Without the database variable, Townlight Data remains deterministic and stateless. Without the auth variable, persisted retrieval and write endpoints return actionable 503 guidance. With auth configured, anonymous callers receive 401 and callers without an allowed role receive 403.
 
 API surface
 
@@ -79,10 +79,10 @@ Agent-Ready Standard v1.0
 Townlight Data implements the ForkCommons Agent-Ready Standard v1.0.
 
 - Signed Windows release townlight-windows-v1.13.0.3: Level 1. install-manifest.json describes the signed MSI, checksums, silent install, headless bootstrap, and /health probe; the MSI ships Townlight Data 0.2.0 with Townlight Core 1.3.0.dev4.
-- Unreleased main (Townlight Core 1.3.0.dev5): Level 3. Adds /robots.txt, /llms.txt, /api/v1/public/openapi.json, operator-managed public-agent policy and per-client rate limit, scoped delegated Bearer tokens, POST /api/v1/agent/mcp (tool data_health), and a bounded persisted audit log.
+- Unreleased main (Townlight Core 1.3.0.dev6): Level 3. Adds /robots.txt, /llms.txt, /api/v1/public/openapi.json, operator-managed public-agent policy and per-client rate limit, scoped delegated Bearer tokens, POST /api/v1/agent/mcp (tool data_health), and a bounded persisted audit log.
 - Public routes: GET /health (exempt), GET /, GET /civicdata, and public compute POST routes POST /api/v1/civicdata/normalize, /data-dictionary, /redaction-review, /archive-bundle.
 - Operator controls (API-only on unreleased main; dedicated UI/CLI pending): /api/v1/agent/policy, /api/v1/agent/tokens, DELETE /api/v1/agent/tokens/{id}, /api/v1/agent/audit, secured by the existing bearer token contract (Authorization: Bearer <token> with the data_admin role mapped in CIVICDATA_AUTH_TOKEN_ROLES; missing/invalid token 401, insufficient role including workpaper_reader-only tokens 403, unconfigured auth 503).
-- Human-only gates: delegated agent Bearer tokens are blocked on the persisted CKAN package and publication plan workpaper routes (POST/GET /api/v1/civicdata/ckan-package, POST/GET /api/v1/civicdata/publication-plan), Agent Access controls, and API docs (/openapi.json, /docs, /redoc, /favicon.ico, /docs/oauth2-redirect). The two workpaper POST routes persist when CIVICDATA_PUBLICATION_DB_URL is configured and do not check for a login; the GET retrieval routes require a bearer token mapped in CIVICDATA_AUTH_TOKEN_ROLES.
+- Human-only gates: delegated agent Bearer tokens are blocked on the persisted CKAN package and publication plan workpaper routes (POST/GET /api/v1/civicdata/ckan-package, POST/GET /api/v1/civicdata/publication-plan), Agent Access controls, and API docs (/openapi.json, /docs, /redoc, /favicon.ico, /docs/oauth2-redirect). When CIVICDATA_PUBLICATION_DB_URL is configured, the two workpaper POST routes persist and require a bearer token with the workpaper_writer or data_admin role mapped in CIVICDATA_AUTH_TOKEN_ROLES, and the GET retrieval routes require a bearer token with the workpaper_reader or data_admin role mapped in CIVICDATA_AUTH_TOKEN_ROLES; stateless draft calls remain unchanged.
 - Turning public agent access off returns 403 public_agents_disabled on the shared public routes (/, /civicdata, and the public compute POST routes) and discovery (/llms.txt, /api/v1/public/openapi.json) for human visitors until it is turned back on; /health, /robots.txt, and the persisted workpaper routes keep working.
 - See docs/AGENT-API.md, docs/llms.txt, and install-manifest.json.
 
