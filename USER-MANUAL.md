@@ -64,7 +64,7 @@ The public endpoints are listed in `README.md`. All v0.2.0 endpoints are determi
 
 ### Dependency contract
 
-Townlight Data depends on `townlight-core==1.3.0.dev6`. Townlight Core must not import Townlight Data Bridge.
+Townlight Data depends on `townlight-core==1.3.0.dev7`. Townlight Core must not import Townlight Data Bridge.
 
 ## Windows staff workflow
 

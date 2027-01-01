@@ -3,7 +3,7 @@
 Townlight Data implements the [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md).
 
 - **Tagged Windows release `townlight-windows-v1.13.0.3` (`1.13.0.3`):** Level 1. `install-manifest.json` describes the signed `Townlight-Windows-x64-1.13.0.3.msi`, its `SHA256SUMS-Windows-1.13.0.3.txt`, silent installation, headless bootstrap, and the `/health` probe. The Windows 1.13.0.3 MSI ships Townlight Data 0.2.0 with Townlight Core 1.3.0.dev4.
-- **Unreleased `main` (Townlight Data 0.2.0 + Townlight Core 1.3.0.dev6):** Level 3. Adds runtime discovery endpoints (`/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`), operator-managed public-agent policy and rate limits, scoped delegated Bearer tokens, the `POST /api/v1/agent/mcp` JSON-RPC endpoint, and the persisted agent audit log.
+- **Unreleased `main` (Townlight Data 0.2.0 + Townlight Core 1.3.0.dev7):** Level 3. Adds runtime discovery endpoints (`/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`), operator-managed public-agent policy and rate limits, scoped delegated Bearer tokens, the `POST /api/v1/agent/mcp` JSON-RPC endpoint, and the persisted agent audit log.
 
 > **Operator control surface status on unreleased `main`:** The Level 3 operator controls are exposed as authenticated operator API routes (`/api/v1/agent/policy`, `/api/v1/agent/tokens`, `DELETE /api/v1/agent/tokens/{id}`, `/api/v1/agent/audit`) secured by the existing bearer token contract (`Authorization: Bearer <token>` with the `data_admin` role mapped in `CIVICDATA_AUTH_TOKEN_ROLES`; missing/invalid token returns `401`, insufficient role (including `workpaper_reader`-only tokens) returns `403`, unconfigured auth returns `503`). A dedicated Agent Access UI panel or CLI command is pending; the API routes are the complete control surface today.
 
@@ -23,7 +23,7 @@ The sidecar path resolves in this order: `CIVICDATA_AGENT_ACCESS_PATH`, `TOWNLIG
 
 | Method & Path | Purpose |
 | :--- | :--- |
-| `GET /health` | JSON liveness probe (`{"status":"ok","service":"civicdata","version":"0.2.0","civiccore_version":"1.3.0.dev6"}`); always available |
+| `GET /health` | JSON liveness probe (`{"status":"ok","service":"civicdata","version":"0.2.0","civiccore_version":"1.3.0.dev7"}`); always available |
 | `GET /robots.txt` | Crawler rules with `Content-Signal` matching active policy and `Allow` before `Disallow`; always available |
 | `GET /llms.txt` | Plain-Markdown overview, public routes, operator controls, and human-only gates (`403 public_agents_disabled` when off) |
 | `GET /api/v1/public/openapi.json` | Filtered OpenAPI 3.1 schema containing only public GET routes, with security schemes and requirements stripped (`403` when off) |

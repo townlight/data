@@ -280,7 +280,8 @@ def get_publication_plan(
 
 
 def _publication_database_url() -> str | None:
-    return os.environ.get("CIVICDATA_PUBLICATION_DB_URL")
+    raw = os.environ.get("CIVICDATA_PUBLICATION_DB_URL")
+    return raw.strip() or None if raw is not None else None
 
 
 def _get_publication_repository() -> PublicationWorkpaperRepository:
