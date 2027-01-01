@@ -38,7 +38,7 @@ Runtime
 
 The standalone API runs as a local Python service on the city host.
 
-Set CIVICDATA_PUBLICATION_DB_URL to enable SQLAlchemy-backed CKAN package draft and publication-plan records. Set CIVICDATA_AUTH_TOKEN_ROLES to a JSON token-to-role map before exposing persisted retrieval. Leave the database variable unset for deterministic stateless operation.
+Set CIVICDATA_PUBLICATION_DB_URL to enable SQLAlchemy-backed CKAN package draft and publication-plan records. Set CIVICDATA_AUTH_TOKEN_ROLES to a JSON token-to-role map before exposing persisted retrieval or writes. Leave the database variable unset for deterministic stateless operation.
 
 Architecture
 
@@ -54,11 +54,11 @@ Architecture
 
 Endpoints
 
-The public endpoints are listed in README.md. All v0.2.0 endpoints are deterministic and local. They do not perform live connector calls or publish data to external services. Retrieval endpoints require both CIVICDATA_PUBLICATION_DB_URL and CIVICDATA_AUTH_TOKEN_ROLES.
+The public endpoints are listed in README.md. All v0.2.0 endpoints are deterministic and local. They do not perform live connector calls or publish data to external services. Persisted retrieval and write endpoints require both CIVICDATA_PUBLICATION_DB_URL and CIVICDATA_AUTH_TOKEN_ROLES.
 
 Dependency contract
 
-Townlight Data depends on townlight-core==1.3.0.dev5. Townlight Core must not import Townlight Data Bridge.
+Townlight Data depends on townlight-core==1.3.0.dev6. Townlight Core must not import Townlight Data Bridge.
 
 Windows staff workflow
 
@@ -70,13 +70,13 @@ For Non-Technical Users
 
 Townlight Data publishes a small public discovery surface for automated assistants: /robots.txt, /llms.txt, and a read-only OpenAPI description at /api/v1/public/openapi.json. Public agents can read the root status JSON and the public open-data preparation page at /civicdata, and use the public data helper POST routes (/api/v1/civicdata/normalize, /data-dictionary, /redaction-review, /archive-bundle). AI model training crawlers are off by default.
 
-Staff can turn public-agent access on or off and set a per-minute rate limit through the authenticated Agent Access API (/api/v1/agent/policy). These Agent Access controls are part of the unreleased standalone service API on main, not the Windows app. Turning public-agent access off also pauses the shared public routes (/, /civicdata, and the public data helper POST routes) for human visitors until it is turned back on; /health and /robots.txt stay available, and the persisted workpaper routes keep working. Delegated agent access is off until a staff operator mints a scoped token and enables it. The persisted CKAN package and publication plan workpaper routes (POST/GET /api/v1/civicdata/ckan-package, POST/GET /api/v1/civicdata/publication-plan), Agent Access controls, and API documentation pages are blocked for delegated agent tokens. The two workpaper POST routes do not check for a login; the GET retrieval routes require a bearer token mapped in CIVICDATA_AUTH_TOKEN_ROLES, and Agent Access controls require a data_admin bearer token mapped in CIVICDATA_AUTH_TOKEN_ROLES.
+Staff can turn public-agent access on or off and set a per-minute rate limit through the authenticated Agent Access API (/api/v1/agent/policy). These Agent Access controls are part of the unreleased standalone service API on main, not the Windows app. Turning public-agent access off also pauses the shared public routes (/, /civicdata, and the public data helper POST routes) for human visitors until it is turned back on; /health and /robots.txt stay available, and the persisted workpaper routes keep working. Delegated agent access is off until a staff operator mints a scoped token and enables it. The persisted CKAN package and publication plan workpaper routes (POST/GET /api/v1/civicdata/ckan-package, POST/GET /api/v1/civicdata/publication-plan), Agent Access controls, and API documentation pages are blocked for delegated agent tokens. When CIVICDATA_PUBLICATION_DB_URL is configured, the two workpaper POST routes require a bearer token with the workpaper_writer or data_admin role mapped in CIVICDATA_AUTH_TOKEN_ROLES, the GET retrieval routes require a bearer token with the workpaper_reader or data_admin role mapped in CIVICDATA_AUTH_TOKEN_ROLES, and Agent Access controls require a data_admin bearer token mapped in CIVICDATA_AUTH_TOKEN_ROLES.
 
 For IT and Technical Staff
 
 - Discovery endpoints: GET /robots.txt, GET /llms.txt, GET /api/v1/public/openapi.json.
 - Public routes (policy and shared per-client rate limit): GET /, GET /civicdata, and POST /api/v1/civicdata/normalize, POST /api/v1/civicdata/data-dictionary, POST /api/v1/civicdata/redaction-review, POST /api/v1/civicdata/archive-bundle; GET /health and GET /robots.txt are exempt.
-- Persisted workpaper routes (agent tokens blocked; not public and not rate-limited): POST /api/v1/civicdata/ckan-package, GET /api/v1/civicdata/ckan-package/{package_id}, POST /api/v1/civicdata/publication-plan, GET /api/v1/civicdata/publication-plan/{plan_id}. Agent tokens are blocked on all four. The POST routes persist a workpaper when CIVICDATA_PUBLICATION_DB_URL is configured (stateless otherwise) and do not check for a login; the GET retrieval routes require a bearer token mapped in CIVICDATA_AUTH_TOKEN_ROLES.
+- Persisted workpaper routes (agent tokens blocked; not public and not rate-limited): POST /api/v1/civicdata/ckan-package, GET /api/v1/civicdata/ckan-package/{package_id}, POST /api/v1/civicdata/publication-plan, GET /api/v1/civicdata/publication-plan/{plan_id}. Agent tokens are blocked on all four. The POST routes persist a workpaper when CIVICDATA_PUBLICATION_DB_URL is configured (stateless otherwise); when it is configured, the POST routes require a bearer token with the workpaper_writer or data_admin role mapped in CIVICDATA_AUTH_TOKEN_ROLES, and the GET retrieval routes require a bearer token with the workpaper_reader or data_admin role mapped in CIVICDATA_AUTH_TOKEN_ROLES.
 - Operator controls (human operator bearer session: Authorization: Bearer <token> with the data_admin role mapped in CIVICDATA_AUTH_TOKEN_ROLES; unconfigured auth 503, missing/invalid token 401, insufficient role including workpaper_reader-only tokens 403; API-only on unreleased main, dedicated UI/CLI pending): GET/PUT /api/v1/agent/policy, GET/POST /api/v1/agent/tokens, DELETE /api/v1/agent/tokens/{id}, GET /api/v1/agent/audit.
 - API docs and docs assets (/openapi.json, /docs, /redoc, /favicon.ico, /docs/oauth2-redirect): agent tokens blocked.
 - Delegated MCP endpoint: POST /api/v1/agent/mcp (JSON-RPC 2.0; default off; scoped Authorization: Bearer tl_agent_... tokens; tool data_health).

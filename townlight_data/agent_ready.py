@@ -81,7 +81,10 @@ _LLMS_STATUS_SECTION = (
     "`GET /api/v1/civicdata/ckan-package/{package_id}`, "
     "`POST /api/v1/civicdata/publication-plan` "
     "[persists a workpaper when `CIVICDATA_PUBLICATION_DB_URL` is configured], "
-    "`GET /api/v1/civicdata/publication-plan/{plan_id}`) keep working.\n"
+    "`GET /api/v1/civicdata/publication-plan/{plan_id}`) keep working; when "
+    "`CIVICDATA_PUBLICATION_DB_URL` is configured, all four routes require a bearer token "
+    "mapped in `CIVICDATA_AUTH_TOKEN_ROLES` (`workpaper_writer` or `data_admin` for the "
+    "POST routes; `workpaper_reader` or `data_admin` for the GET routes).\n"
     "- Public rate limiting uses one shared per-client bucket across discovery (`/llms.txt`, "
     "`/api/v1/public/openapi.json`) and the public routes (`/`, `/civicdata`, and the public "
     "data helper POST routes).\n"
@@ -229,7 +232,7 @@ def _make_llms_wrapper(original: Any) -> Any:
         text = text.replace(
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.",
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.\n"
-            "- Persisted CKAN package and publication plan workpaper routes (`POST /api/v1/civicdata/ckan-package`, `GET /api/v1/civicdata/ckan-package/{package_id}`, `POST /api/v1/civicdata/publication-plan`, `GET /api/v1/civicdata/publication-plan/{plan_id}`): agent tokens are blocked on all four. The two workpaper POST routes do not check for a login; the GET retrieval routes require a bearer token mapped in `CIVICDATA_AUTH_TOKEN_ROLES`.\n"
+            "- Persisted CKAN package and publication plan workpaper routes (`POST /api/v1/civicdata/ckan-package`, `GET /api/v1/civicdata/ckan-package/{package_id}`, `POST /api/v1/civicdata/publication-plan`, `GET /api/v1/civicdata/publication-plan/{plan_id}`): agent tokens are blocked on all four. When `CIVICDATA_PUBLICATION_DB_URL` is configured, the two workpaper POST routes require a bearer token with the `workpaper_writer` or `data_admin` role mapped in `CIVICDATA_AUTH_TOKEN_ROLES`, and the GET retrieval routes require a bearer token with the `workpaper_reader` or `data_admin` role mapped in `CIVICDATA_AUTH_TOKEN_ROLES`.\n"
             "- API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens.",
         )
         for route in _PUBLIC_POST_ROUTES:

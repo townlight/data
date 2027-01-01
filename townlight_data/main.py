@@ -133,8 +133,12 @@ def data_dictionary(request: NormalizeRequest) -> dict[str, object]:
 
 
 @app.post("/api/v1/civicdata/ckan-package")
-def ckan_package(request: CKANPackageRequest) -> dict[str, object]:
+def ckan_package(
+    request: CKANPackageRequest,
+    credentials: HTTPAuthorizationCredentials | None = Depends(_publication_bearer),
+) -> dict[str, object]:
     if _publication_database_url() is not None:
+        _require_publication_writer(credentials)
         stored = _get_publication_repository().create_ckan_package(
             title=request.title,
             source_system=request.source_system,
@@ -174,6 +178,18 @@ def _require_publication_reader(
     )
 
 
+def _require_publication_writer(
+    credentials: HTTPAuthorizationCredentials | None = Depends(_publication_bearer),
+) -> AuthenticatedPrincipal:
+    return authorize_bearer_roles(
+        credentials,
+        service_name='Townlight Data',
+        feature_name="persisted publication workpaper write",
+        token_roles_env_var="CIVICDATA_AUTH_TOKEN_ROLES",
+        allowed_roles={"workpaper_writer", "data_admin"},
+    )
+
+
 @app.get("/api/v1/civicdata/ckan-package/{package_id}")
 def get_ckan_package(
     package_id: str,
@@ -183,10 +199,8 @@ def get_ckan_package(
         raise HTTPException(
             status_code=503,
             detail={
-                "message": "Townlight Data persisted publication retrieval auth is not configured.",
-                "fix": (
-                    "Set CIVICDATA_AUTH_TOKEN_ROLES before exposing persisted CKAN package retrieval."
-                ),
+                "message": "Townlight Data publication workpaper persistence is not configured.",
+                "fix": "Set CIVICDATA_PUBLICATION_DB_URL before exposing persisted CKAN package retrieval.",
             },
         )
     stored = _get_publication_repository().get_ckan_package(package_id)
@@ -217,8 +231,12 @@ def archive_bundle(request: ArchiveBundleRequest) -> dict[str, object]:
 
 
 @app.post("/api/v1/civicdata/publication-plan")
-def publication_plan(request: PublicationPlanRequest) -> dict[str, object]:
+def publication_plan(
+    request: PublicationPlanRequest,
+    credentials: HTTPAuthorizationCredentials | None = Depends(_publication_bearer),
+) -> dict[str, object]:
     if _publication_database_url() is not None:
+        _require_publication_writer(credentials)
         stored = _get_publication_repository().create_publication_plan(
             dataset_title=request.dataset_title,
             cadence=request.cadence,

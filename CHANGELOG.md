@@ -14,8 +14,9 @@ License note: versions already released keep the license they shipped with (AGPL
 
 ### Changed
 
-- Updated the Townlight Core dependency pin to `townlight-core==1.3.0.dev5`.
-- Documented that the persisted workpaper POST routes do not check for a login and that Agent Access administration requires a `data_admin` bearer token mapped in `CIVICDATA_AUTH_TOKEN_ROLES`.
+- Updated the Townlight Core dependency pin to `townlight-core==1.3.0.dev6`.
+- Corrected the persisted CKAN package retrieval 503 guidance to name `CIVICDATA_PUBLICATION_DB_URL` when persistence is not configured.
+- Added a bearer-token role check on the two persisted workpaper POST routes when `CIVICDATA_PUBLICATION_DB_URL` is configured (`workpaper_writer` or `data_admin` role mapped in `CIVICDATA_AUTH_TOKEN_ROLES`; 401 missing/invalid token, 403 insufficient role, 503 unconfigured auth); stateless draft calls remain unchanged. Agent Access administration requires a `data_admin` bearer token mapped in `CIVICDATA_AUTH_TOKEN_ROLES`.
 
 ## [0.1.2] - 2026-04-29
 

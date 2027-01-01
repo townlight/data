@@ -57,6 +57,7 @@ def test_publication_persistence_api_round_trip(monkeypatch, tmp_path: Path) -> 
 
     created_package = client.post(
         "/api/v1/civicdata/ckan-package",
+        headers=_auth_headers("admin-token"),
         json={
             "title": "Permit Activity",
             "source_system": "Permits",
@@ -72,6 +73,7 @@ def test_publication_persistence_api_round_trip(monkeypatch, tmp_path: Path) -> 
     )
     created_plan = client.post(
         "/api/v1/civicdata/publication-plan",
+        headers=_auth_headers("admin-token"),
         json={"dataset_title": "Permit Activity", "cadence": "weekly"},
     )
     plan_id = created_plan.json()["plan_id"]
@@ -111,11 +113,15 @@ def test_get_ckan_package_without_auth_config_returns_actionable_503(monkeypatch
 def test_get_ckan_package_requires_bearer_token(monkeypatch, tmp_path: Path) -> None:
     db_path = tmp_path / "civicdata-auth.db"
     monkeypatch.setenv("CIVICDATA_PUBLICATION_DB_URL", f"sqlite+pysqlite:///{db_path.as_posix()}")
-    monkeypatch.setenv("CIVICDATA_AUTH_TOKEN_ROLES", '{"reader-token": ["workpaper_reader"]}')
+    monkeypatch.setenv(
+        "CIVICDATA_AUTH_TOKEN_ROLES",
+        '{"reader-token": ["workpaper_reader"], "admin-token": ["data_admin"]}',
+    )
     _dispose_publication_repository()
 
     created_package = client.post(
         "/api/v1/civicdata/ckan-package",
+        headers=_auth_headers("admin-token"),
         json={
             "title": "Permit Activity",
             "source_system": "Permits",
@@ -157,3 +163,22 @@ def test_get_publication_plan_missing_id_returns_actionable_404(
     assert detail["message"] == "Publication plan record not found."
     assert "POST /api/v1/civicdata/publication-plan" in detail["fix"]
     db_path.unlink()
+
+
+def test_get_ckan_package_without_database_returns_actionable_503(monkeypatch) -> None:
+    monkeypatch.delenv("CIVICDATA_PUBLICATION_DB_URL", raising=False)
+    monkeypatch.setenv(
+        "CIVICDATA_AUTH_TOKEN_ROLES",
+        '{"reader-token": ["workpaper_reader"], "admin-token": ["data_admin"]}',
+    )
+    _dispose_publication_repository()
+
+    response = client.get(
+        "/api/v1/civicdata/ckan-package/example", headers=_auth_headers()
+    )
+
+    assert response.status_code == 503
+    detail = response.json()["detail"]
+    assert detail["message"] == "Townlight Data publication workpaper persistence is not configured."
+    assert "CIVICDATA_PUBLICATION_DB_URL" in detail["fix"]
+    assert "CIVICDATA_AUTH_TOKEN_ROLES" not in detail["fix"]
